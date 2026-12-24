@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   icons: "/compass.png",
 };
 
-export const viewport = { themeColor: "#e8e4dc" };
+export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

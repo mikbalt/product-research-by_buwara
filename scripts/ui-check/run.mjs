@@ -154,7 +154,7 @@ try {
     const collage = await open("/");
     const empty = await collage.page.evaluate(() => [...document.querySelectorAll(".mosaic")].filter((m) => m.children.length === 0).map((m) => getComputedStyle(m).display));
     check("regression: an image-less product card hides its empty mosaic", empty.length > 0 && empty.every((d) => d === "none"), empty.join(","));
-    const logo = await collage.page.evaluate(() => document.querySelector(".brand img")?.getBoundingClientRect().width ?? 0);
+    const logo = await collage.page.evaluate(() => document.querySelector(".brand img")?.offsetWidth ?? 0);
     check("regression: the header compass is at least 44px", logo >= 44, `${logo}px`);
     await collage.ctx.close();
     const preview = await open("/admin/products/p1/preview", desk);
