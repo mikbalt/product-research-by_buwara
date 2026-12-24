@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { formatNumber, parseNumber } from "@/lib/number";
 import { browserSupabase } from "@/lib/supabase/client";
 import type { AnswerValue, Question } from "@/lib/types";
@@ -21,8 +21,27 @@ function readAnswers(data: FormData, questions: Question[]) {
   return answers;
 }
 
+const noSubscribe = () => () => {};
+
+// Safari private mode throws on storage access; treat that as "not answered".
+function storage(run: (s: Storage) => void) {
+  try {
+    run(localStorage);
+  } catch {}
+}
+
 export function SurveyForm({ slug, questions }: { slug: string; questions: Question[] }) {
   const [state, setState] = useState<"editing" | "sending" | "sent">("editing");
+  const key = `buwara:answered:${slug}`;
+  const answeredBefore = useSyncExternalStore(
+    noSubscribe,
+    () => {
+      let found = false;
+      storage((s) => (found = s.getItem(key) !== null));
+      return found;
+    },
+    () => false,
+  );
   const [error, setError] = useState("");
 
   // onSubmit rather than a form action, so a rejected answer never clears the form.
@@ -37,14 +56,15 @@ export function SurveyForm({ slug, questions }: { slug: string; questions: Quest
       p_answers: readAnswers(data, questions),
     });
     if (error) setError(error.message);
+    else storage((s) => s.setItem(key, new Date().toISOString()));
     setState(error ? "editing" : "sent");
   }
 
-  if (state === "sent") {
+  if (state === "sent" || answeredBefore) {
     return (
       <div className="notice thanks" role="status">
         <Image src="/compass.png" alt="" width={56} height={56} />
-        <p>Thank you. Your answers have been saved.</p>
+        <p>{state === "sent" ? "Thank you. Your answers have been saved." : "You have already answered this survey. Thank you."}</p>
       </div>
     );
   }

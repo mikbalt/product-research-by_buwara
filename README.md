@@ -128,8 +128,10 @@ editing the first one.
 - **Questions lock after the first answer**, including your own test answer. Delete the
   test answers on the results page (open a response, then "Delete response"). Once a
   product has no responses its questions unlock. Deleting cannot be undone.
-- **Submissions are unlimited.** There is no login to tell respondents apart, so one
-  person can answer many times. Delete unwanted responses on the results page.
+- **Submissions are not strictly limited.** There is no login to tell respondents apart.
+  The phone remembers a finished survey and shows "already answered", which stops honest
+  repeats but not incognito mode, cleared browser data or a second device. Delete
+  unwanted responses on the results page.
 - Number answers are read the Indonesian way: `25.000` is twenty-five thousand and
   `25,5` is twenty-five and a half. The form shows how it read the number and refuses
   other formats such as `25.5`.
