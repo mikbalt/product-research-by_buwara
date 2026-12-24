@@ -29,7 +29,7 @@ body {
 .brand img { width: 48px; height: 48px; border-radius: 0; }
 
 main { max-width: 60rem; margin: 0 auto; padding: 1.25rem; }
-main.narrow { max-width: 36rem; }
+.narrow { max-width: 36rem; margin-inline: auto; }
 h1 { font-size: 1.75rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .title { font: 400 2.25rem/1.2 var(--font-forta), serif; letter-spacing: 0; color: var(--accent); }
 h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem; }
@@ -112,7 +112,7 @@ fieldset .option:has(input:checked) { background: var(--accent-soft); border-col
 .survey legend::before { content: counter(q, decimal-leading-zero); display: block; font: 400 0.95rem/1.4 var(--font-forta), serif; color: var(--accent); }
 
 .photos { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
-main > p.prewrap { line-height: 1.7; }
+.survey-view > p.prewrap { line-height: 1.7; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
 .thumbs figure { width: 8rem; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .thumbs img { aspect-ratio: 1; object-fit: cover; }

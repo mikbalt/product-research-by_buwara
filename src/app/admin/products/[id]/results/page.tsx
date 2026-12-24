@@ -6,7 +6,7 @@ import { formatNumber } from "@/lib/number";
 import { countAnswers, numberSummary } from "@/lib/stats";
 import { requireAdmin } from "@/lib/supabase/server";
 import { DECISIONS, type AnswerValue, type Decision, type Question } from "@/lib/types";
-import { deleteResponse, setDecision } from "../../../actions";
+import { deleteAllResponses, deleteResponse, setDecision } from "../../../actions";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> };
 
@@ -137,6 +137,13 @@ export default async function Results({ params, searchParams }: Props) {
       {responses.length > 0 && (
         <section className="card">
           <h2>Individual responses</h2>
+          <form action={deleteAllResponses.bind(null, id)}>
+            <ConfirmButton
+              message={`Delete all ${responses.length} responses? This cannot be undone, and it unlocks the questions.`}
+            >
+              Delete all responses
+            </ConfirmButton>
+          </form>
           {responses.map((response, index) => (
             <details key={response.id}>
               <summary>

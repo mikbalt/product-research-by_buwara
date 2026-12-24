@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { imageUrl } from "@/lib/supabase/env";
 import { serverSupabase } from "@/lib/supabase/server";
 import type { Survey } from "@/lib/types";
-import { SurveyForm } from "./survey-form";
+import { SurveyView } from "./survey-view";
 
 const getSurvey = cache(async (slug: string) => {
   const supabase = await serverSupabase();
@@ -25,33 +23,8 @@ export default async function SurveyPage({ params }: { params: Promise<{ slug: s
   if (!survey) notFound();
 
   return (
-    <main className="narrow">
-      <h1>{survey.name}</h1>
-      {survey.images.length > 0 && (
-        <div className="photos">
-          {survey.images.map((path, index) => (
-            <Image
-              key={path}
-              src={imageUrl(path)}
-              alt={`${survey.name}, image ${index + 1}`}
-              width={800}
-              height={800}
-              loading={index === 0 ? "eager" : "lazy"}
-              unoptimized
-            />
-          ))}
-        </div>
-      )}
-      <p className="prewrap">{survey.description}</p>
-      {!survey.survey_open ? (
-        <p className="notice" role="status">
-          This survey is closed. Thank you for your interest.
-        </p>
-      ) : survey.questions.length === 0 ? (
-        <p className="notice">The questions are not ready yet. Please check back soon.</p>
-      ) : (
-        <SurveyForm slug={slug} questions={survey.questions} />
-      )}
+    <main>
+      <SurveyView survey={survey} slug={slug} />
     </main>
   );
 }

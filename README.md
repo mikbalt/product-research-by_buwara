@@ -125,9 +125,10 @@ editing the first one.
 
 ## Good to know
 
-- **Questions lock after the first answer**, including your own test answer. Delete the
-  test answers on the results page (open a response, then "Delete response"). Once a
-  product has no responses its questions unlock. Deleting cannot be undone.
+- **Questions lock after the first answer.** To test without answers, use "Preview" on
+  the edit page: it shows the survey page and saves nothing. To unlock questions, delete
+  answers on the results page, one by one (open a response, then "Delete response") or
+  all at once with "Delete all responses". Deleting cannot be undone.
 - **Submissions are not strictly limited.** There is no login to tell respondents apart.
   The phone remembers a finished survey and shows "already answered", which stops honest
   repeats but not incognito mode, cleared browser data or a second device. Delete

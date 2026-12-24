@@ -30,13 +30,14 @@ function storage(run: (s: Storage) => void) {
   } catch {}
 }
 
-export function SurveyForm({ slug, questions }: { slug: string; questions: Question[] }) {
+export function SurveyForm({ slug, questions, preview = false }: { slug: string; questions: Question[]; preview?: boolean }) {
   const [state, setState] = useState<"editing" | "sending" | "sent">("editing");
   const key = `buwara:answered:${slug}`;
   const answeredBefore = useSyncExternalStore(
     noSubscribe,
     () => {
       let found = false;
+      if (preview) return found;
       storage((s) => (found = s.getItem(key) !== null));
       return found;
     },
@@ -48,8 +49,9 @@ export function SurveyForm({ slug, questions }: { slug: string; questions: Quest
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    setState("sending");
     setError("");
+    if (preview) return setState("sent");
+    setState("sending");
     const { error } = await browserSupabase().rpc("submit_response", {
       p_slug: slug,
       p_name: String(data.get("name") ?? ""),
@@ -61,10 +63,15 @@ export function SurveyForm({ slug, questions }: { slug: string; questions: Quest
   }
 
   if (state === "sent" || answeredBefore) {
+    const message = preview
+      ? "Preview: these answers were not saved."
+      : state === "sent"
+        ? "Thank you. Your answers have been saved."
+        : "You have already answered this survey. Thank you.";
     return (
       <div className="notice thanks" role="status">
         <Image src="/compass.png" alt="" width={56} height={56} />
-        <p>{state === "sent" ? "Thank you. Your answers have been saved." : "You have already answered this survey. Thank you."}</p>
+        <p>{message}</p>
       </div>
     );
   }

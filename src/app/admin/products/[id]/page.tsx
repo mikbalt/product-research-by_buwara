@@ -42,6 +42,7 @@ export default async function EditProduct({ params, searchParams }: Props) {
       <h1>{product.name}</h1>
       <p className="row">
         <Link href={`${here}/results`}>Results</Link>
+        <Link href={`${here}/preview`}>Preview</Link>
         <Link href={`/s/${product.slug}`}>Survey page</Link>
       </p>
       {error && (
@@ -102,7 +103,10 @@ export default async function EditProduct({ params, searchParams }: Props) {
       <section className="card">
         <h2>Questions</h2>
         {locked && (
-          <p className="notice">Answers have come in, so the questions are locked and cannot be changed.</p>
+          <p className="notice">
+            Answers have come in, so the questions are locked. To change them, delete the answers on the{" "}
+            <Link href={`${here}/results`}>results page</Link>.
+          </p>
         )}
         <ol className="stack">
           {questions.map((question, index) => (
