@@ -39,6 +39,18 @@ export async function updateProduct(id: string, formData: FormData) {
   finish(`/admin/products/${id}`, error);
 }
 
+export async function deleteProduct(id: string) {
+  const supabase = await requireAdmin();
+  // Cascades to images, questions, responses, answers and the decision.
+  const { error } = await supabase.from("products").delete().eq("id", id);
+  if (error) finish(`/admin/products/${id}`, error);
+  // Best effort and only after the row is gone: orphan files are harmless, a live product with broken images is not.
+  const { data: files } = await supabase.storage.from("product-images").list(id);
+  if (files?.length) await supabase.storage.from("product-images").remove(files.map((f) => `${id}/${f.name}`));
+  revalidatePath("/admin", "layout");
+  redirect("/admin");
+}
+
 export async function setSurveyOpen(id: string, open: boolean, returnTo: string) {
   const supabase = await requireAdmin();
   const { error } = await supabase.from("products").update({ survey_open: open }).eq("id", id);

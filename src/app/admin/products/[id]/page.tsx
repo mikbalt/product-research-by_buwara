@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ConfirmButton } from "@/components/confirm-button";
 import { ImageUpload } from "@/components/image-upload";
 import { QuestionForm } from "@/components/question-form";
 import { ShareLink } from "@/components/share-link";
@@ -9,6 +10,7 @@ import { requireAdmin } from "@/lib/supabase/server";
 import { MAX_IMAGES, QUESTION_TYPES, type Question } from "@/lib/types";
 import {
   deleteImage,
+  deleteProduct,
   deleteQuestion,
   moveQuestion,
   saveQuestion,
@@ -147,6 +149,18 @@ export default async function EditProduct({ params, searchParams }: Props) {
             <QuestionForm key={questions.length} action={saveQuestion.bind(null, id, null)} />
           </>
         )}
+      </section>
+
+      <section className="card">
+        <h2>Delete product</h2>
+        <p className="hint">
+          Removes the product, its images, its questions and all its answers. This cannot be undone.
+        </p>
+        <form action={deleteProduct.bind(null, id)}>
+          <ConfirmButton message={`Delete "${product.name}" and all its answers? This cannot be undone.`}>
+            Delete product
+          </ConfirmButton>
+        </form>
       </section>
     </>
   );

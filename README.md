@@ -135,8 +135,8 @@ editing the first one.
 - Number answers are read the Indonesian way: `25.000` is twenty-five thousand and
   `25,5` is twenty-five and a half. The form shows how it read the number and refuses
   other formats such as `25.5`.
-- The app has no button to delete a product, so research history is kept. To delete one,
-  remove its row in `public.products` (answers go with it) and its folder in Storage.
+- The edit page has a "Delete product" button. It removes the product, its images, its
+  questions and all its answers for good. It cannot be undone.
 - Image files are in a public bucket: anyone who has an image's URL can open it, even
   with the collage set to admin only. Listing and changing files is admin only.
 - When the collage is admin only, anyone who has or guesses a survey link can still open
