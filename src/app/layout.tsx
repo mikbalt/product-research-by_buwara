@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <header className="site-header">
           <span className="brand">
-            <Image src="/compass.png" alt="" width={40} height={40} priority /> buwara
+            <Image src="/compass.png" alt="" width={48} height={48} priority /> buwara
           </span>
         </header>
         {children}
