@@ -17,7 +17,7 @@ export default async function CollagePage() {
 
   const { data: products, error } = await supabase
     .from("products")
-    .select("id, slug, name, description, product_images(path, position)")
+    .select("id, slug, name, description, survey_open, product_images(path, position)")
     .order("created_at", { ascending: false })
     .order("position", { referencedTable: "product_images" });
   if (error) throw new Error(error.message);
@@ -25,14 +25,15 @@ export default async function CollagePage() {
   return (
     <main>
       <header className="bar">
-        <h1 className="title">Products</h1>
+        <h1 className="title">Ideas in progress</h1>
         <Link href="/admin">{isAdmin ? "Admin" : "Admin login"}</Link>
       </header>
+      <p className="lead">Things we are shaping at Buwara. Open one and tell us what you think.</p>
       {products.length === 0 && <p>No products yet.</p>}
       <ul className="collage">
         {products.map((product) => (
-          <li key={product.id} className="card">
-            <Link href={`/s/${product.slug}`}>
+          <li key={product.id}>
+            <Link className="card product-card" href={`/s/${product.slug}`}>
               <div className="mosaic">
                 {product.product_images.map((image, index) => (
                   <Image
@@ -45,9 +46,11 @@ export default async function CollagePage() {
                   />
                 ))}
               </div>
+              <span className={`badge${product.survey_open ? " on" : ""}`}>{product.survey_open ? "Open for feedback" : "Closed"}</span>
               <h2>{product.name}</h2>
+              <p className="prewrap">{product.description}</p>
+              <span className="cta">{product.survey_open ? "Give feedback →" : "View →"}</span>
             </Link>
-            <p className="prewrap">{product.description}</p>
           </li>
         ))}
       </ul>
