@@ -13,7 +13,8 @@
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "admin:create": "node scripts/create-admin.mjs",
-    "ui:check": "node scripts/ui-check/run.mjs"
+    "ui:check": "node scripts/ui-check/run.mjs",
+    "check": "npm run lint && npm run typecheck && npm run ui:check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

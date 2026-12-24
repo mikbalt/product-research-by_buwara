@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // npm run ui:check build output.
+    ".next-ui-check/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

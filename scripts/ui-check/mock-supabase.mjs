@@ -51,7 +51,7 @@ const svg = ([from, to, ink]) => `<svg xmlns="http://www.w3.org/2000/svg" width=
 const survey = (p) => ({
   name: p.name, description: p.description, survey_open: p.survey_open,
   images: p.product_images.map((i) => i.path),
-  questions: p.survey_open ? p.questions.map(({ position, ...q }) => q) : [],
+  questions: p.survey_open ? p.questions.map((q) => ({ id: q.id, type: q.type, prompt: q.prompt, options: q.options, required: q.required })) : [],
 });
 
 const rpc = {

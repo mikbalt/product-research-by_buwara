@@ -15,10 +15,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      # Builds against a fake Supabase and drives every page in Chrome (preinstalled on the runner).
-      - run: npm run ui:check
+      # Same command as locally: lint, typecheck, then ui:check, which builds against a fake
+      # Supabase and drives every page in Chrome (preinstalled on the runner).
+      - run: npm run check
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
