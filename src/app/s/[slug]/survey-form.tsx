@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { formatNumber, parseNumber } from "@/lib/number";
 import { browserSupabase } from "@/lib/supabase/client";
@@ -41,14 +42,15 @@ export function SurveyForm({ slug, questions }: { slug: string; questions: Quest
 
   if (state === "sent") {
     return (
-      <p className="notice" role="status">
-        Thank you. Your answers have been saved.
-      </p>
+      <div className="notice thanks" role="status">
+        <Image src="/compass.png" alt="" width={56} height={56} />
+        <p>Thank you. Your answers have been saved.</p>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="stack">
+    <form onSubmit={submit} className="stack survey">
       {questions.map((question) => (
         <fieldset key={question.id}>
           <legend>

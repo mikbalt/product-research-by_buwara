@@ -14,7 +14,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <h1>Products</h1>
+      <h1 className="title">Products</h1>
       {error && (
         <p className="error" role="alert">
           {error}
@@ -29,7 +29,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <li key={product.id} className="card">
               <h2>{product.name}</h2>
               <p>
-                <span className="badge">{product.survey_open ? "Survey open" : "Survey closed"}</span>{" "}
+                <span className={`badge${product.survey_open ? " on" : ""}`}>{product.survey_open ? "Survey open" : "Survey closed"}</span>{" "}
                 <span className="badge">Decision: {DECISIONS[row?.decision ?? "research"]}</span>{" "}
                 {respondents} {respondents === 1 ? "respondent" : "respondents"}
               </p>

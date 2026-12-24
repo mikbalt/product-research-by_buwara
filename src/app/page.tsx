@@ -25,7 +25,7 @@ export default async function CollagePage() {
   return (
     <main>
       <header className="bar">
-        <h1>Products</h1>
+        <h1 className="title">Products</h1>
         <Link href="/admin">{isAdmin ? "Admin" : "Admin login"}</Link>
       </header>
       {products.length === 0 && <p>No products yet.</p>}

@@ -139,3 +139,6 @@ editing the first one.
   with the collage set to admin only. Listing and changing files is admin only.
 - When the collage is admin only, anyone who has or guesses a survey link can still open
   it. Links come from the product name.
+- The brand font Forta (SIL Open Font License, from buwara.com) is in `src/app/fonts/`,
+  Montserrat comes from Google Fonts via next/font, and the logo is `public/compass.png`,
+  a PNG until an SVG exists.

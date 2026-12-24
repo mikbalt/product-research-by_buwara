@@ -4,7 +4,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { error } = await searchParams;
   return (
     <main className="narrow">
-      <h1>Admin login</h1>
+      <h1 className="title">Admin login</h1>
       <form action={login} className="stack">
         <label className="stack">
           Email
