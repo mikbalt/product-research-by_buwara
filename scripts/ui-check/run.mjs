@@ -77,7 +77,7 @@ try {
   for (const [name, path, expected] of pages) {
     for (const [size, options] of [["phone", phone], ["desktop", desk]]) {
       const { page, ctx, errors, status } = await open(path, options);
-      await page.screenshot({ path: `${shots}/${name}-${size}.png`, fullPage: true });
+      await page.screenshot({ path: `${shots}/${name}-${size}.png`, fullPage: true, animations: "disabled" });
       check(`page ${name} ${size} renders`, status === expected && errors.length === 0, `HTTP ${status}${errors.length ? `, ${errors[0]}` : ""}`);
       if (size === "phone") {
         check(`page ${name} uses Montserrat`, (await style(page, "body", "fontFamily"))?.includes("Montserrat"));
@@ -90,10 +90,13 @@ try {
   // Survey: send, then the phone remembers it; a fresh browser still gets the form.
   {
     const { page, ctx } = await open("/s/bamboo-desk-lamp");
+    check("survey progress starts at 0 of 5", await page.getByText("0 of 5 answered").isVisible());
+    await page.getByLabel("Yes").check();
+    check("survey progress counts an answer", await page.getByText("1 of 5 answered").isVisible());
     await fillLamp(page);
     await page.getByRole("button", { name: "Send answers" }).click();
     await page.getByText("Thank you. Your answers have been saved.").waitFor();
-    await page.screenshot({ path: `${shots}/survey-thanks-phone.png`, fullPage: true });
+    await page.screenshot({ path: `${shots}/survey-thanks-phone.png`, fullPage: true, animations: "disabled" });
     check("survey sends answers once", log.filter((r) => r.path.endsWith("/rpc/submit_response")).length === 1);
     await page.reload({ waitUntil: "networkidle" });
     check("survey shows 'already answered' after reload", await page.getByText("You have already answered this survey.").isVisible());
@@ -101,6 +104,15 @@ try {
     const fresh = await open("/s/bamboo-desk-lamp");
     check("survey form shows in a fresh browser", await fresh.page.getByRole("button", { name: "Send answers" }).isVisible());
     await fresh.ctx.close();
+  }
+
+  // Gallery: the next button moves the counter.
+  {
+    const { page, ctx } = await open("/s/bamboo-desk-lamp");
+    check("gallery starts at 1 / 3", await page.getByText("1 / 3").isVisible());
+    await page.getByRole("button", { name: "Next image" }).click();
+    check("gallery next image shows 2 / 3", await page.getByText("2 / 3").waitFor({ timeout: 5000 }).then(() => true, () => false));
+    await ctx.close();
   }
 
   // Preview: sends nothing, remembers nothing, and previews closed products.

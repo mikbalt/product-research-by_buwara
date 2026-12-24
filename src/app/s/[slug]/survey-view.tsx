@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { imageUrl } from "@/lib/supabase/env";
+import { Gallery } from "@/components/gallery";
 import type { Survey } from "@/lib/types";
 import { SurveyForm } from "./survey-form";
 
@@ -7,21 +6,7 @@ export function SurveyView({ survey, slug, preview = false }: { survey: Survey; 
   return (
     <article className="narrow survey-view">
       <h1>{survey.name}</h1>
-      {survey.images.length > 0 && (
-        <div className="photos">
-          {survey.images.map((path, index) => (
-            <Image
-              key={path}
-              src={imageUrl(path)}
-              alt={`${survey.name}, image ${index + 1}`}
-              width={800}
-              height={800}
-              loading={index === 0 ? "eager" : "lazy"}
-              unoptimized
-            />
-          ))}
-        </div>
-      )}
+      {survey.images.length > 0 && <Gallery images={survey.images} name={survey.name} />}
       <p className="prewrap">{survey.description}</p>
       {!survey.survey_open && !preview ? (
         <p className="notice" role="status">

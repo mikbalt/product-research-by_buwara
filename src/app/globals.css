@@ -138,10 +138,33 @@ fieldset .option:has(input:checked) { background: var(--accent-soft); border-col
 .scale label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .survey { counter-reset: q; }
-.survey fieldset { counter-increment: q; }
-.survey legend::before { content: counter(q, decimal-leading-zero); display: block; font: 400 0.95rem/1.4 var(--font-forta), serif; color: var(--accent); }
+.survey fieldset:not(.about) { counter-increment: q; }
+.survey fieldset:not(.about) legend::before { content: counter(q, decimal-leading-zero); display: block; font: 400 0.95rem/1.4 var(--font-forta), serif; color: var(--accent); }
 
-.photos { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+
+.gallery { margin-bottom: 1rem; }
+.gallery-track { display: flex; margin-inline: -1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; perspective: 1000px; }
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.gallery-slide img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; background: var(--page); }
+.gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; }
+.gallery-controls button { width: 2.75rem; padding: 0; font-size: 1.5rem; line-height: 1; }
+.gallery-status { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.gallery-dots { display: flex; gap: 0.375rem; }
+.gallery-dots span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--line); transition: background 160ms var(--ease), transform 160ms var(--ease); }
+.gallery-dots .on { background: var(--accent); transform: scale(1.25); }
+@media (min-width: 40rem) {
+  /* Padding gives the shadow room; the scroller would clip it at its edge. */
+  .gallery-track { margin-inline: -2rem; padding-block: 0.5rem 3rem; margin-bottom: -2rem; }
+  .gallery-slide { padding-inline: 2rem; }
+  .gallery-slide img { border-radius: var(--radius); box-shadow: var(--elev-2); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes slide-depth { 0% { transform: scale(.92) rotateY(-10deg); } 50% { transform: none; } 100% { transform: scale(.92) rotateY(10deg); } }
+    .gallery-slide { animation: slide-depth linear both; animation-timeline: view(inline); }
+  }
+}
 .survey-view > p.prewrap { line-height: 1.7; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
 .thumbs figure { width: 8rem; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -179,6 +202,20 @@ dd { margin: 0 0 0.5rem; font-weight: 600; }
   fieldset, .card { padding: 1.5rem; }
   .mosaic { margin: -1.5rem -1.5rem 0.75rem; }
 }
-@media (max-width: 39.999rem) {
-  .photos img:first-child { width: calc(100% + 2.5rem); margin: 0 -1.25rem; border-radius: 0; }
+
+.progress { position: sticky; top: 0; z-index: 5; margin-inline: -1.25rem; padding: 0.625rem 1.25rem; border-bottom: 1px solid #3d4f5314; background: #ffffffd9; backdrop-filter: blur(8px); }
+.progress p { margin: 0 0 0.375rem; font-size: 0.875rem; font-weight: 600; }
+.progress-track { height: 0.375rem; border-radius: 999px; background: var(--page); box-shadow: inset 0 1px 2px #3d4f5314; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(180deg, #4a6b7c, #3a5866); transition: width 300ms var(--ease); }
+.scale-wrap { width: max-content; max-width: 100%; }
+.scale-ends { display: flex; justify-content: space-between; margin-top: 0.375rem; font-size: 0.8125rem; }
+.about p { margin: 0.5rem 0 0; }
+.thanks:focus { outline: none; }
+@keyframes pop-in { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .thanks { animation: pop-in 400ms var(--ease) both; }
+  .thanks img { animation: settle 900ms cubic-bezier(.2, 1.4, .4, 1) 150ms both; }
+}
+@media (min-width: 40rem) {
+  .progress { margin-inline: 0; padding-inline: 0; }
 }

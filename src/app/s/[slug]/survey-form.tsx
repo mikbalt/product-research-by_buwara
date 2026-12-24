@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { formatNumber, parseNumber } from "@/lib/number";
 import { browserSupabase } from "@/lib/supabase/client";
 import type { AnswerValue, Question } from "@/lib/types";
@@ -20,6 +20,8 @@ function readAnswers(data: FormData, questions: Question[]) {
   }
   return answers;
 }
+
+const scrollBehavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
 const noSubscribe = () => () => {};
 
@@ -44,6 +46,18 @@ export function SurveyForm({ slug, questions, preview = false }: { slug: string;
     () => false,
   );
   const [error, setError] = useState("");
+  const [answered, setAnswered] = useState(0);
+  const thanks = useRef<HTMLDivElement>(null);
+  const errorLine = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (state !== "sent") return;
+    thanks.current?.scrollIntoView({ block: "center", behavior: scrollBehavior() });
+    thanks.current?.focus({ preventScroll: true });
+  }, [state]);
+  useEffect(() => {
+    if (error) errorLine.current?.scrollIntoView({ block: "center", behavior: scrollBehavior() });
+  }, [error]);
 
   // onSubmit rather than a form action, so a rejected answer never clears the form.
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -69,7 +83,7 @@ export function SurveyForm({ slug, questions, preview = false }: { slug: string;
         ? "Thank you. Your answers have been saved."
         : "You have already answered this survey. Thank you.";
     return (
-      <div className="notice thanks" role="status">
+      <div ref={thanks} tabIndex={-1} className="notice thanks" role="status">
         <Image src="/compass.png" alt="" width={56} height={56} />
         <p>{message}</p>
       </div>
@@ -77,22 +91,36 @@ export function SurveyForm({ slug, questions, preview = false }: { slug: string;
   }
 
   return (
-    <form onSubmit={submit} className="stack survey">
+    <form
+      onSubmit={submit}
+      onChange={(event) => setAnswered(Object.keys(readAnswers(new FormData(event.currentTarget), questions)).length)}
+      className="stack survey"
+    >
+      <div className="progress">
+        <p aria-live="polite">
+          {answered} of {questions.length} answered
+        </p>
+        <div className="progress-track">
+          <div className="progress-fill" style={{ width: `${(answered / questions.length) * 100}%` }} />
+        </div>
+      </div>
+      <p className="hint">Questions marked optional can be skipped.</p>
       {questions.map((question) => (
         <fieldset key={question.id}>
           <legend>
             {question.prompt}
-            {question.required && <span className="hint"> (required)</span>}
+            {!question.required && <span className="hint"> (optional)</span>}
           </legend>
           <Answer question={question} />
         </fieldset>
       ))}
-      <label className="stack">
-        Your name (optional, leave blank to stay anonymous)
-        <input name="name" maxLength={100} autoComplete="name" />
-      </label>
+      <fieldset className="about">
+        <legend>Your name</legend>
+        <input name="name" maxLength={100} autoComplete="name" aria-label="Your name (optional)" />
+        <p className="hint">Optional. Leave it blank to stay anonymous.</p>
+      </fieldset>
       {error && (
-        <p className="error" role="alert">
+        <p ref={errorLine} className="error" role="alert">
           {error}
         </p>
       )}
@@ -119,13 +147,19 @@ function Answer({ question: { id, type, options, required, prompt } }: { questio
       ));
     case "scale":
       return (
-        <div className="scale">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <label key={n}>
-              <input type="radio" name={id} value={n} required={required} />
-              {n}
-            </label>
-          ))}
+        <div className="scale-wrap">
+          <div className="scale">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <label key={n}>
+                <input type="radio" name={id} value={n} required={required} />
+                {n}
+              </label>
+            ))}
+          </div>
+          <div className="scale-ends hint">
+            <span>Lowest</span>
+            <span>Highest</span>
+          </div>
         </div>
       );
     case "number":
