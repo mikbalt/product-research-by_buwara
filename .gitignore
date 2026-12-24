@@ -11,3 +11,5 @@ next-env.d.ts
 supabase/.temp/
 supabase/.branches/
 .DS_Store
+.next-ui-check/
+.ui-check/

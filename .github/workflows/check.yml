@@ -1,0 +1,26 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Builds against a fake Supabase and drives every page in Chrome (preinstalled on the runner).
+      - run: npm run ui:check
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-check-shots
+          path: .ui-check/shots
