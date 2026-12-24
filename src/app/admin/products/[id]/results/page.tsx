@@ -63,7 +63,7 @@ export default async function Results({ params, searchParams }: Props) {
         </p>
       )}
 
-      <section className="card">
+      <section className="card split">
         <p>
           <span className="figure">{responses.length}</span> {responses.length === 1 ? "respondent" : "respondents"}
         </p>
@@ -139,6 +139,7 @@ export default async function Results({ params, searchParams }: Props) {
           <h2>Individual responses</h2>
           <form action={deleteAllResponses.bind(null, id)}>
             <ConfirmButton
+              className="danger"
               message={`Delete all ${responses.length} responses? This cannot be undone, and it unlocks the questions.`}
             >
               Delete all responses

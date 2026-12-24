@@ -41,9 +41,9 @@ export default async function EditProduct({ params, searchParams }: Props) {
     <>
       <h1>{product.name}</h1>
       <p className="row">
-        <Link href={`${here}/results`}>Results</Link>
-        <Link href={`${here}/preview`}>Preview</Link>
-        <Link href={`/s/${product.slug}`}>Survey page</Link>
+        <Link className="button" href={`${here}/results`}>Results</Link>
+        <Link className="button" href={`${here}/preview`}>Preview</Link>
+        <Link className="button" href={`/s/${product.slug}`}>Survey page</Link>
       </p>
       {error && (
         <p className="error" role="alert">
@@ -155,13 +155,13 @@ export default async function EditProduct({ params, searchParams }: Props) {
         )}
       </section>
 
-      <section className="card">
+      <section className="card danger-zone">
         <h2>Delete product</h2>
         <p className="hint">
           Removes the product, its images, its questions and all its answers. This cannot be undone.
         </p>
         <form action={deleteProduct.bind(null, id)}>
-          <ConfirmButton message={`Delete "${product.name}" and all its answers? This cannot be undone.`}>
+          <ConfirmButton className="danger" message={`Delete "${product.name}" and all its answers? This cannot be undone.`}>
             Delete product
           </ConfirmButton>
         </form>

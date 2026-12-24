@@ -8,7 +8,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
   return (
     <main>
-      <nav className="bar">
+      <nav className="bar admin-nav">
         <span className="row">
           <Link href="/admin">All products</Link>
           <Link href="/">Collage</Link>

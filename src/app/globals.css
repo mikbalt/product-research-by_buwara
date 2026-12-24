@@ -223,3 +223,17 @@ dd { margin: 0 0 0.5rem; font-weight: 600; }
 @media (min-width: 40rem) {
   .progress { margin-inline: 0; padding-inline: 0; }
 }
+
+.admin-nav { margin-bottom: 1rem; padding: 0.25rem 0.5rem 0.25rem 0.75rem; border: 1px solid #3d4f5314; border-radius: 999px; background: #fff; box-shadow: var(--highlight), var(--elev-1); }
+.admin-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.5rem; }
+.card h2 + .hint, .card .bar + .hint { margin: 0 0 0.75rem; }
+.card .bar h2 { margin: 0; }
+.danger-zone { border-color: #a4161a33; }
+.danger-zone h2 { color: #a4161a; }
+.split p { margin: 0 0 0.75rem; }
+@media (min-width: 40rem) {
+  .split { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .split p { margin: 0; }
+}
+.admin-nav .row { flex-wrap: nowrap; gap: 0; }
+.admin-nav a, .admin-nav button { white-space: nowrap; }
