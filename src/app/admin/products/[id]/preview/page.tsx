@@ -26,7 +26,7 @@ export default async function Preview({ params }: { params: Promise<{ id: string
 
   return (
     <>
-      <p className="notice">
+      <p className="notice narrow">
         Preview of the survey page. Answers sent here are not saved.{" "}
         <Link href={`/admin/products/${id}`}>Back to edit product</Link>
       </p>
