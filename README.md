@@ -99,8 +99,9 @@ it to Vercel or commit it.
 **Vercel Hobby is for non-commercial use only.** The rule is about purpose, not traffic.
 Ask Vercel whether this research stage qualifies; if not, use the Pro plan or another host.
 
-Free Supabase projects pause after a week without activity. Open the site and check it
-works before you share a link. Plan limits can change.
+Free Supabase projects pause after a week without activity. A daily Vercel cron
+(`vercel.json`, `/api/keep-alive`) reads the database once a day so the project does not
+pause. Plan limits can change.
 
 ## Defaults chosen for the PRD's open decisions
 
