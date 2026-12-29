@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { LinkPending } from "@/components/link-pending";
 import { imageUrl } from "@/lib/supabase/env";
 import { serverSupabase } from "@/lib/supabase/server";
 
@@ -26,7 +27,9 @@ export default async function CollagePage() {
     <main>
       <header className="bar">
         <h1 className="title">Ideas in progress</h1>
-        <Link href="/admin">{isAdmin ? "Admin" : "Admin login"}</Link>
+        <Link href="/admin">
+          {isAdmin ? "Admin" : "Admin login"} <LinkPending />
+        </Link>
       </header>
       <p className="lead">Things we are shaping at Buwara. Open one and tell us what you think.</p>
       {products.length === 0 && <p>No products yet.</p>}
@@ -49,7 +52,9 @@ export default async function CollagePage() {
               <span className={`badge${product.survey_open ? " on" : ""}`}>{product.survey_open ? "Open for feedback" : "Closed"}</span>
               <h2>{product.name}</h2>
               <p className="prewrap">{product.description}</p>
-              <span className="cta">{product.survey_open ? "Give feedback →" : "View →"}</span>
+              <span className="cta">
+                {product.survey_open ? "Give feedback →" : "View →"} <LinkPending />
+              </span>
             </Link>
           </li>
         ))}

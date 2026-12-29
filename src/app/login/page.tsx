@@ -1,4 +1,5 @@
 import { login } from "./actions";
+import { SubmitButton } from "@/components/submit-button";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
@@ -20,7 +21,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               Wrong email or password, or this account is not an admin.
             </p>
           )}
-          <button>Log in</button>
+          <SubmitButton>Log in</SubmitButton>
         </form>
       </section>
     </main>

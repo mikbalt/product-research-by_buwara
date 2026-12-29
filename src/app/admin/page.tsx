@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/supabase/server";
 import { DECISIONS, type Decision } from "@/lib/types";
 import { createProduct, setSurveyOpen } from "./actions";
+import { SubmitButton } from "@/components/submit-button";
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
@@ -26,7 +27,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             Description
             <textarea name="description" rows={4} maxLength={5000} />
           </label>
-          <button>Create product</button>
+          <SubmitButton>Create product</SubmitButton>
         </form>
       </section>
       {error && (
@@ -53,7 +54,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 <Link className="button" href={`/admin/products/${product.id}/results`}>Results</Link>
                 <Link className="button" href={`/admin/products/${product.id}/preview`}>Preview</Link>
                 <form action={setSurveyOpen.bind(null, product.id, !product.survey_open, "/admin")}>
-                  <button className="secondary">{product.survey_open ? "Close survey" : "Open survey"}</button>
+                  <SubmitButton className="secondary">{product.survey_open ? "Close survey" : "Open survey"}</SubmitButton>
                 </form>
                 <Link href={`/s/${product.slug}`}>Survey page ↗</Link>
               </div>

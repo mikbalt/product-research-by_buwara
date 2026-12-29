@@ -66,6 +66,8 @@ const cors = { "access-control-allow-origin": "*", "access-control-allow-headers
 
 export function startMock(port) {
   const log = [];
+  // Set slow.ms to hold every answer back, so a test can see a pending state.
+  const slow = { ms: 0 };
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     const send = (status, body, type = "application/json") => {
@@ -76,6 +78,7 @@ export function startMock(port) {
     let body = "";
     for await (const chunk of req) body += chunk;
     log.push({ method: req.method, path: url.pathname, search: url.search, body });
+    if (slow.ms) await new Promise((r) => setTimeout(r, slow.ms));
 
     const img = url.pathname.match(/^\/storage\/v1\/object\/public\/product-images\/[^/]+\/([\w-]+)\.svg$/);
     if (img) return palettes[img[1]] ? send(200, svg(palettes[img[1]]), "image/svg+xml") : send(404, { error: "not found" });
@@ -105,5 +108,5 @@ export function startMock(port) {
     if (url.pathname.startsWith("/auth/v1/")) return send(400, { error: "invalid_grant", error_description: "Invalid login credentials" });
     send(404, { message: `unhandled ${req.method} ${url.pathname}` });
   });
-  return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve({ server, log })));
+  return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve({ server, log, slow })));
 }

@@ -30,6 +30,9 @@ Supabase stack; it covers the database rules.
 | Pages render, the survey, preview, delete and keep-alive flows behave | behaviour checks in `scripts/ui-check/run.mjs` |
 | Past visual bugs stay fixed: bold typed text, rounded notice accent edge, empty image mosaic, small header compass, preview notice wider than the survey | `regression:` checks in `scripts/ui-check/run.mjs` |
 | Body text is Montserrat and the wordmark is Forta | font checks in `scripts/ui-check/run.mjs` |
+| Large surfaces are flat white: no tinted backgrounds, gradients or shadows | `keeps large surfaces flat white` check on every page |
+| Every server-action form submits through `SubmitButton`, so a click shows a spinner and a second click does nothing | `busy` and `double-clicking` checks; a bare `<button>` in a form fails them |
+| A link click answers at once: admin routes have `loading.tsx`, public links use `LinkPending` (a `loading.tsx` above `/s/[slug]` would turn its 404 into 200) | `loading state` checks and the `not-found` 404 check |
 | Look at the phone and desktop screenshots in `.ui-check/shots/` before calling UI work done | judgment |
 | Forta only for the wordmark, `.title` headings and question numbers; product names stay Montserrat | judgment |
 | Animations and hover transforms sit inside `prefers-reduced-motion: no-preference` | judgment |

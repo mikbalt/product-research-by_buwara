@@ -25,7 +25,7 @@ if (!process.argv.includes("--no-build")) {
   if (build.status !== 0) process.exit(build.status ?? 1);
 }
 
-const { server, log } = await startMock(MOCK_PORT);
+const { server, log, slow } = await startMock(MOCK_PORT);
 const app = spawn(process.execPath, [nextBin, "start", "-p", String(APP_PORT), "-H", "127.0.0.1"], { env, stdio: "ignore" });
 let browser;
 let failed = 0;
@@ -80,11 +80,57 @@ try {
       await page.screenshot({ path: `${shots}/${name}-${size}.png`, fullPage: true, animations: "disabled" });
       check(`page ${name} ${size} renders`, status === expected && errors.length === 0, `HTTP ${status}${errors.length ? `, ${errors[0]}` : ""}`);
       if (size === "phone") {
+        // Large surfaces stay flat white so the product photos carry the colour.
+        const heavy = await page.evaluate(() =>
+          [...document.querySelectorAll("body *:not(img)")]
+            .filter((e) => { const r = e.getBoundingClientRect(); return r.width >= innerWidth * 0.6 && r.height >= 80; })
+            .map((e) => [e, getComputedStyle(e)])
+            .filter(([, s]) => !["rgba(0, 0, 0, 0)", "rgb(255, 255, 255)"].includes(s.backgroundColor) || s.backgroundImage !== "none" || s.boxShadow !== "none")
+            .map(([e, s]) => `${e.tagName.toLowerCase()}.${e.className} ${s.backgroundColor} ${s.boxShadow.slice(0, 30)}`));
+        check(`page ${name} keeps large surfaces flat white`, heavy.length === 0, heavy[0]);
         check(`page ${name} uses Montserrat`, (await style(page, "body", "fontFamily"))?.includes("Montserrat"));
         check(`page ${name} sets the wordmark in Forta`, (await style(page, ".brand", "fontFamily"))?.includes("forta"));
       }
       await ctx.close();
     }
+  }
+
+  // A link to a slow page answers the click at once with a loading state.
+  {
+    const { page, ctx } = await open("/admin", desk);
+    slow.ms = 1500;
+    await page.getByRole("link", { name: "Results" }).first().click();
+    const shown = await page.getByRole("status").first().waitFor({ timeout: 700 }).then(() => true, () => false);
+    check("an admin link click shows a loading state at once", shown);
+    await page.waitForURL(/\/results$/);
+    slow.ms = 0;
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open("/");
+    slow.ms = 1500;
+    await page.getByRole("link", { name: /Give feedback/ }).first().click();
+    const shown = await page.getByRole("status").first().waitFor({ timeout: 700 }).then(() => true, () => false);
+    check("a collage card click shows a loading state at once", shown);
+    await page.waitForURL(/\/s\//);
+    slow.ms = 0;
+    await ctx.close();
+  }
+
+  // A slow database is when people click twice: the button says it is busy and the second click does nothing.
+  {
+    const { page, ctx } = await open("/admin", desk);
+    const creates = () => log.filter((r) => r.method === "POST" && r.path === "/rest/v1/products").length;
+    const before = creates();
+    await page.getByLabel("Name").fill("Twin lamp");
+    slow.ms = 1500;
+    await page.getByRole("button", { name: "Create product" }).dblclick();
+    const busy = await page.locator('button[aria-busy="true"]').waitFor({ timeout: 1000 }).then(() => true, () => false);
+    check("a clicked action button shows it is busy", busy);
+    await new Promise((r) => setTimeout(r, 4000));
+    slow.ms = 0;
+    check("double-clicking Create product creates one product", creates() - before === 1, `${creates() - before} inserts`);
+    await ctx.close();
   }
 
   // Survey: send, then the phone remembers it; a fresh browser still gets the form.

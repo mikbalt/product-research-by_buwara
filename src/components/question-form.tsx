@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { QUESTION_TYPES, hasOptions, type Question, type QuestionType } from "@/lib/types";
+import { SubmitButton } from "@/components/submit-button";
 
 export function QuestionForm({
   action,
@@ -37,7 +38,7 @@ export function QuestionForm({
         <input type="checkbox" name="required" defaultChecked={question?.required ?? true} />
         Required
       </label>
-      <button>{question ? "Save question" : "Add question"}</button>
+      <SubmitButton>{question ? "Save question" : "Add question"}</SubmitButton>
     </form>
   );
 }

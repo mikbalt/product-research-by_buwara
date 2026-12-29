@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ConfirmButton } from "@/components/confirm-button";
 import { ImageUpload } from "@/components/image-upload";
 import { QuestionForm } from "@/components/question-form";
 import { ShareLink } from "@/components/share-link";
 import { imageUrl } from "@/lib/supabase/env";
 import { requireAdmin } from "@/lib/supabase/server";
 import { MAX_IMAGES, QUESTION_TYPES, type Question } from "@/lib/types";
+import { SubmitButton } from "@/components/submit-button";
 import {
   deleteImage,
   deleteProduct,
@@ -57,7 +57,7 @@ export default async function EditProduct({ params, searchParams }: Props) {
           Survey is <strong>{product.survey_open ? "open" : "closed"}</strong>.
         </p>
         <form action={setSurveyOpen.bind(null, id, !product.survey_open, here)}>
-          <button>{product.survey_open ? "Close survey" : "Open survey"}</button>
+          <SubmitButton>{product.survey_open ? "Close survey" : "Open survey"}</SubmitButton>
         </form>
         <ShareLink path={`/s/${product.slug}`} />
       </section>
@@ -73,7 +73,7 @@ export default async function EditProduct({ params, searchParams }: Props) {
             Description
             <textarea name="description" rows={5} maxLength={5000} defaultValue={product.description} />
           </label>
-          <button>Save details</button>
+          <SubmitButton>Save details</SubmitButton>
         </form>
       </section>
 
@@ -86,7 +86,7 @@ export default async function EditProduct({ params, searchParams }: Props) {
             <figure key={image.id}>
               <Image src={imageUrl(image.path)} alt={`Image ${index + 1}`} width={200} height={200} unoptimized />
               <form action={deleteImage.bind(null, id, image.id, image.path)}>
-                <button className="secondary">Remove</button>
+                <SubmitButton className="secondary">Remove</SubmitButton>
               </form>
             </figure>
           ))}
@@ -121,17 +121,17 @@ export default async function EditProduct({ params, searchParams }: Props) {
                 <>
                   <div className="row">
                     <form action={moveQuestion.bind(null, id, question.id, -1)}>
-                      <button className="secondary" disabled={index === 0}>
+                      <SubmitButton className="secondary" disabled={index === 0}>
                         Move up
-                      </button>
+                      </SubmitButton>
                     </form>
                     <form action={moveQuestion.bind(null, id, question.id, 1)}>
-                      <button className="secondary" disabled={index === questions.length - 1}>
+                      <SubmitButton className="secondary" disabled={index === questions.length - 1}>
                         Move down
-                      </button>
+                      </SubmitButton>
                     </form>
                     <form action={deleteQuestion.bind(null, id, question.id)}>
-                      <button className="secondary">Delete</button>
+                      <SubmitButton className="secondary">Delete</SubmitButton>
                     </form>
                   </div>
                   <details>
@@ -161,9 +161,9 @@ export default async function EditProduct({ params, searchParams }: Props) {
           Removes the product, its images, its questions and all its answers. This cannot be undone.
         </p>
         <form action={deleteProduct.bind(null, id)}>
-          <ConfirmButton className="danger" message={`Delete "${product.name}" and all its answers? This cannot be undone.`}>
+          <SubmitButton className="danger" confirm={`Delete "${product.name}" and all its answers? This cannot be undone.`}>
             Delete product
-          </ConfirmButton>
+          </SubmitButton>
         </form>
       </section>
     </>

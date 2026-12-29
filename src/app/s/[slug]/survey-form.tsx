@@ -124,7 +124,7 @@ export function SurveyForm({ slug, questions, preview = false }: { slug: string;
           {error}
         </p>
       )}
-      <button disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send answers"}</button>
+      <button disabled={state === "sending"} aria-busy={state === "sending"}>{state === "sending" ? "Sending…" : "Send answers"}</button>
     </form>
   );
 }

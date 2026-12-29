@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarChart } from "@/components/bar-chart";
-import { ConfirmButton } from "@/components/confirm-button";
 import { formatNumber } from "@/lib/number";
 import { countAnswers, numberSummary } from "@/lib/stats";
 import { requireAdmin } from "@/lib/supabase/server";
 import { DECISIONS, type AnswerValue, type Decision, type Question } from "@/lib/types";
 import { deleteAllResponses, deleteResponse, setDecision } from "../../../actions";
+import { SubmitButton } from "@/components/submit-button";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> };
 
@@ -78,7 +78,7 @@ export default async function Results({ params, searchParams }: Props) {
               ))}
             </select>
           </label>
-          <button>Save decision</button>
+          <SubmitButton>Save decision</SubmitButton>
         </form>
       </section>
 
@@ -138,12 +138,12 @@ export default async function Results({ params, searchParams }: Props) {
         <section className="card">
           <h2>Individual responses</h2>
           <form action={deleteAllResponses.bind(null, id)}>
-            <ConfirmButton
+            <SubmitButton
               className="danger"
-              message={`Delete all ${responses.length} responses? This cannot be undone, and it unlocks the questions.`}
+              confirm={`Delete all ${responses.length} responses? This cannot be undone, and it unlocks the questions.`}
             >
               Delete all responses
-            </ConfirmButton>
+            </SubmitButton>
           </form>
           {responses.map((response, index) => (
             <details key={response.id}>
@@ -161,9 +161,9 @@ export default async function Results({ params, searchParams }: Props) {
                 ))}
               </dl>
               <form action={deleteResponse.bind(null, id, response.id)}>
-                <ConfirmButton message={`Delete response #${index + 1}? This cannot be undone.`}>
+                <SubmitButton className="secondary" confirm={`Delete response #${index + 1}? This cannot be undone.`}>
                   Delete response
-                </ConfirmButton>
+                </SubmitButton>
               </form>
             </details>
           ))}
